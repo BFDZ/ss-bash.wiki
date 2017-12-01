@@ -6,6 +6,8 @@ Shadowsocks流量管理脚本
 # 系统要求
 * shadowsocks-python
 * Linux（推荐Debian 7，其它系统未测试）
+* KVM/VMware
+* iptables (预先安装[ geoip 模块](https://gist.github.com/BFDZ/a78878464fece8f4b5db28421fb0df27))
 
 # 工作原理
 不同的用户分配不同端口，使用iptables规则获取各端口的流量，脚本循环运行，在固定时间间隔根据iptables结果统计流量使用情况，并在流量超过限制时，添加对应端口的iptables reject规则以禁用端口。
@@ -15,21 +17,21 @@ Shadowsocks流量管理脚本
 ## 首次使用
 ### 下载软件
 #### 中文版： 
-    git clone https://github.com/hellofwy/ss-bash
+    git clone https://github.com/BFDZ/ss-bash
 
 或者：
 
-    wget https://github.com/hellofwy/ss-bash/archive/v1.0-beta.3.tar.gz
+    https://github.com/BFDZ/ss-bash/archive/v1.0.1.tar.gz
 
 #### 英文版（感谢[@Yaoshicn](https://github.com/Yaoshicn)的贡献）： 
 
-    git clone https://github.com/hellofwy/ss-bash    
+    git clone https://github.com/BFDZ/ss-bash    
     cd ss-bash
     git checkout en
 
 或者：
 
-    wget https://github.com/hellofwy/ss-bash/archive/v1.0-beta.3-en.tar.gz
+    wget https://github.com/BFDZ/ss-bash/archive/v1.0-beta.3-en.tar.gz
 
 ### 首次运行时，先新建用户
 例如新用户端口为8388，密码为passwd，流量限制为10GB，执行：
@@ -42,7 +44,7 @@ Shadowsocks流量管理脚本
 ### 其它命令请查看帮助，执行命令：
     sudo ss-bash/ssadmin.sh help
 
-或者点击链接：https://github.com/hellofwy/ss-bash/blob/master/sshelp
+或者点击链接：https://github.com/BFDZ/ss-bash/blob/master/sshelp
 
 ## 自定义ssserver的配置
 打开文件ssmlt.template，添加相关选项。
